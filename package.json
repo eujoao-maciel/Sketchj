@@ -1,0 +1,22 @@
+{
+  "name": "sketchj",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eujoao-maciel/Sketchj.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/eujoao-maciel/Sketchj/issues"
+  },
+  "homepage": "https://github.com/eujoao-maciel/Sketchj#readme",
+  "devDependencies": {
+    "@openai/codex": "^0.173.0"
+  }
+}
