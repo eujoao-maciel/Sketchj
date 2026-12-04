@@ -10,11 +10,11 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-02 — Limite de uma folha para visitante
 
-**Confirmado, com detalhe pendente.** Visitantes não têm biblioteca nem podem manter várias folhas. Para começar outra, precisam entrar em uma conta ou apagar a folha atual. A confirmação e o aviso antes de apagar a folha atual estão pendentes (OQ-03 em `01-visao-do-produto.md`).
+**Confirmado.** Visitantes não têm biblioteca nem podem manter várias folhas. Para começar outra, precisam entrar em uma conta ou confirmar que desejam apagar o conteúdo da folha atual. Depois da confirmação, o Folha apaga a folha local e começa outra folha em branco.
 
 ### RF-03 — Salvar a folha de visitante na conta
 
-**Confirmado.** O botão Salvar do visitante abre a tela de autenticação. O conteúdo local não deve ser substituído por outras folhas da conta. Depois da autenticação, o Folha pede um nome para a folha e a salva na conta. Se a pessoa cancelar a etapa de nome, a folha permanece disponível localmente. A operação só deve ser considerada concluída depois da confirmação de que a cópia na conta foi salva. O destino da folha local depois do sucesso e o resultado do cancelamento da autenticação estão em aberto (OQ-11 em `01-visao-do-produto.md`).
+**Confirmado.** O botão Salvar do visitante abre a tela de autenticação. Depois da autenticação, o Folha pede um nome e adiciona a folha local à conta como uma nova folha, mantendo todas as folhas existentes e sem substituir ou mesclar conteúdo. Se a pessoa cancelar a etapa de nome, a folha permanece disponível localmente. A operação só deve ser considerada concluída depois da confirmação de que a nova folha foi salva na conta. O destino da cópia local após o sucesso e o resultado do cancelamento da autenticação permanecem em aberto (OQ-11 em `01-visao-do-produto.md`).
 
 ### RF-04 — Autenticação
 
@@ -30,11 +30,15 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-07 — Renomear e excluir folhas
 
-**Confirmado.** Na biblioteca, a pessoa pode renomear uma folha. Para excluir, o Folha pede confirmação; depois da confirmação, a exclusão é permanente, sem lixeira. A exclusão também remove a cópia local da folha no dispositivo atual.
+**Confirmado.** Na biblioteca, a pessoa pode renomear uma folha. Para excluir, o Folha pede confirmação; depois da confirmação, a exclusão é permanente, sem lixeira. A exclusão também remove a cópia local da folha no dispositivo atual e impede que dispositivos sincronizem cópias antigas de volta.
 
 ### RF-08 — Conteúdo em outros dispositivos
 
 **Confirmado.** Folhas salvas na conta ficam disponíveis ao entrar em outro dispositivo. O conteúdo é sincronizado; posição e zoom do canvas não são sincronizados entre dispositivos. Ao abrir um desenho salvo, todo o conteúdo é enquadrado na tela.
+
+### RF-34 — Excluir a conta
+
+**Confirmado.** A pessoa pode solicitar a exclusão da conta. O Folha exige confirmação explícita e, depois dela, exclui a conta e todas as folhas associadas.
 
 ## Canvas e navegação
 
@@ -48,7 +52,7 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-11 — Tema
 
-**Confirmado.** Visitantes usam apenas tema claro. Usuários autenticados podem escolher tema claro ou escuro; a preferência se aplica a todas as folhas da conta. Se essa preferência é sincronizada entre dispositivos está em aberto (OQ-12 em `01-visao-do-produto.md`).
+**Confirmado.** Visitantes usam apenas tema claro. Pessoas autenticadas podem escolher tema claro ou escuro. A preferência pertence à conta, aplica-se a todas as folhas e sincroniza entre dispositivos. Cada dispositivo mantém uma cópia local da preferência para aplicá-la offline.
 
 ### RF-12 — Navegação por toque
 
@@ -82,7 +86,7 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-19 — Borracha
 
-**Confirmado, com comportamento sobre certos elementos pendente.** A borracha funciona ao tocar e arrastar e oferece controle de espessura e três intensidades: Apagar tudo (padrão), Médio e Fraco. Apagar tudo remove mais conteúdo; Fraco remove menos por passagem. O comportamento sobre texto e formas está em aberto (OQ-04); os valores concretos de espessura e intensidade estão em aberto (OQ-06, ambos em `01-visao-do-produto.md`).
+**Confirmado.** A borracha funciona ao tocar e arrastar e oferece controle de espessura e três intensidades: Apagar tudo (padrão), Médio e Fraco. Apagar tudo remove mais conteúdo; Fraco remove menos por passagem. Ao arrastar, a borracha apaga apenas o trecho atravessado. Ao clicar em um elemento, apaga o elemento inteiro, incluindo textos e formas. Os valores concretos de espessura e intensidade estão em aberto (OQ-06 em `01-visao-do-produto.md`).
 
 ### RF-20 — Selecionar e mover
 
@@ -94,7 +98,7 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-22 — Desfazer e refazer
 
-**Confirmado.** Há controles de desfazer e refazer sempre visíveis, representados por setas para a esquerda e para a direita. No computador, Ctrl+Z desfaz e Ctrl+Shift+Z refaz. O histórico cobre alterações no conteúdo — traços, textos, formas, movimento, redimensionamento e apagamento —, mas não navegação do canvas, como pan e zoom. A duração e a persistência do histórico estão em aberto (OQ-07 em `01-visao-do-produto.md`).
+**Confirmado.** Há controles de desfazer e refazer sempre visíveis, representados por setas para a esquerda e para a direita. No computador, Ctrl+Z desfaz e Ctrl+Shift+Z refaz. O histórico cobre alterações no conteúdo — traços, textos, formas, movimento, redimensionamento e apagamento —, mas não navegação do canvas, como pan e zoom. O histórico fica disponível enquanto a folha está aberta e durante a sessão de edição. Ao fechar e reabrir a folha, o conteúdo permanece salvo e o histórico começa vazio.
 
 ## Interface de edição
 
@@ -118,13 +122,11 @@ Este documento descreve o que o produto deve fazer. Os identificadores facilitam
 
 ### RF-27 — Edição e criação offline
 
-**Confirmado.** Offline, a biblioteca mostra folhas da conta que já estão disponíveis no dispositivo, permitindo abrir e editar. Também é possível criar uma folha nova, com ou sem autenticação. Para visitantes, continua valendo o limite de uma folha de RF-02: se já houver uma folha local, é necessário entrar em uma conta ou apagá-la para começar outra. O conteúdo fica no dispositivo para sincronização quando a conexão voltar.
-
-Os documentos ainda não definem se e como uma pessoa autenticada cria uma folha nova online (OQ-10 em `01-visao-do-produto.md`).
+**Confirmado.** Offline, a biblioteca mostra folhas da conta que já estão disponíveis no dispositivo, permitindo abrir e editar. Também é possível criar uma folha nova, com ou sem autenticação. Para visitantes, continua valendo o limite de uma folha de RF-02: se já houver uma folha local, é necessário entrar em uma conta ou confirmar que deseja apagá-la para começar outra. Para pessoas autenticadas, uma folha nova começa localmente para permitir edição imediata e é enviada à conta em seguida, com indicador de estado. As alterações feitas offline ficam no dispositivo, aguardando conexão para sincronização.
 
 ### RF-28 — Ação Salvar e visibilidade
 
-**Confirmado.** A ação Salvar fica visível para visitantes online e para qualquer pessoa offline. Em visitante online, abre a autenticação para salvar a folha na conta, conforme RF-03. Offline, guarda o progresso no dispositivo e informa que aguarda conexão. Para visitante, ao voltar a conexão, o Folha solicita login para vincular a folha à conta. A pessoa pode continuar sem entrar; a folha permanece local.
+**Confirmado.** A ação Salvar fica visível para visitantes online e para qualquer pessoa offline. Em visitante online, abre a autenticação e depois pede um nome para adicionar a folha local à conta como uma nova folha, conforme RF-03. Offline, guarda o progresso no dispositivo e informa que aguarda conexão. Para visitante, ao voltar a conexão, o Folha solicita login para vincular a folha à conta. A pessoa pode continuar sem entrar; a folha permanece local. Uma folha autenticada criada online ou offline começa localmente e mostra o estado enquanto é enviada à conta.
 
 | Estado da pessoa | Conexão | Ação Salvar |
 |---|---|---|
@@ -143,7 +145,7 @@ Os documentos ainda não definem se e como uma pessoa autenticada cria uma folha
 
 ### RF-31 — Saída com alterações não sincronizadas
 
-**Confirmado.** Se houver alterações não sincronizadas e a pessoa tentar sair, o Folha deve avisar que elas podem ser perdidas. Se a pessoa escolher sair, essas alterações não devem ser mantidas para sincronização posterior. A aplicação dessa regra à folha persistente de visitante está em aberto (OQ-01 em `01-visao-do-produto.md`). A disponibilidade do aviso nos navegadores depende da matriz ainda não definida (OQ-08 em `01-visao-do-produto.md`).
+**Confirmado.** Se houver alterações ainda não sincronizadas e a pessoa tentar sair, o Folha avisa e oferece continuar na página ou sair mesmo assim. Se escolher sair, as alterações pendentes não serão enviadas depois. Para visitantes, a folha continua sujeita à persistência local de RF-01; esta regra não cria sincronização com uma conta.
 
 ## Exportação
 

@@ -20,7 +20,7 @@ Um espaço de escrita e desenho simples, rápido e contínuo, com uma experiênc
 2. **Área central livre:** barras e propriedades ficam nas laterais; controles não devem cobrir o centro do rabisco.
 3. **Funcionar em celular e computador:** toque e mouse têm interações próprias, sem tratar o celular como uma versão reduzida.
 4. **Preservar o trabalho:** deixar claro se o conteúdo está local, aguardando sincronização ou sincronizado; não descartar conflitos silenciosamente.
-5. **Decisões de produto vêm antes da tecnologia:** esta documentação descreve comportamentos e resultados, sem escolher frameworks, serviços ou arquitetura.
+5. **Decisões de produto vêm antes da tecnologia:** os requisitos descrevem comportamentos e resultados. A arquitetura aprovada está registrada em RNF-10, sem alterar esses comportamentos.
 
 ## Escopo pretendido para o MVP
 
@@ -52,25 +52,28 @@ Um espaço de escrita e desenho simples, rápido e contínuo, com uma experiênc
 - Ao abrir um desenho salvo, enquadrar todo o conteúdo na tela.
 - A biblioteca no celular usa cartões em grade 3×2; isso não adiciona grade ao canvas.
 - As barras laterais podem ser recolhidas e reabertas por um botão fixo e evidente.
-- A borracha tem espessura e três intensidades: Apagar tudo (padrão), Médio e Fraco.
-- Ao sair com alterações não sincronizadas, mostrar um aviso. Se a pessoa escolher sair, não manter essas alterações para sincronização posterior.
+- A borracha tem espessura e três intensidades: Apagar tudo (padrão), Médio e Fraco. Ao arrastar, apaga apenas o trecho atravessado; ao clicar em um elemento, apaga o elemento inteiro, incluindo texto e formas.
+- O histórico de desfazer/refazer existe enquanto a folha está aberta e durante a sessão de edição. Ao fechar e reabrir a folha, o conteúdo permanece salvo e o histórico começa vazio. Pan e zoom não entram no histórico.
+- Ao sair com alterações não sincronizadas, avisar que elas ainda não foram sincronizadas e oferecer continuar na página ou sair. Se a pessoa sair, essas alterações não serão enviadas depois.
+- Para começar outra folha como visitante, pedir confirmação antes de apagar o conteúdo da folha local atual. Visitantes continuam limitados a uma única folha local persistente.
+- O alvo inicial são as versões atuais de Chrome, Firefox, Safari e Edge, em computador e celular. Priorizar desempenho em celulares modestos, sem definir um limite rígido de objetos ou traços.
+- A exclusão de uma folha da biblioteca é permanente e deve impedir que cópias antigas sejam sincronizadas de volta. Backups técnicos podem existir apenas pelo período necessário à operação; prazo e política de expurgo serão definidos antes do lançamento.
+- Excluir uma conta exige confirmação explícita e exclui todas as folhas associadas a ela.
+- Uma folha autenticada começa localmente para permitir edição imediata e é enviada à conta em seguida, com indicador de estado.
+- Ao salvar uma folha local de visitante na conta, manter as folhas existentes e adicionar a folha local como uma nova folha, após pedir um nome. Não substituir nem mesclar com folhas existentes.
+- Apenas pessoas autenticadas podem escolher tema claro ou escuro. A preferência pertence à conta e sincroniza entre dispositivos; cada dispositivo mantém uma cópia local para aplicá-la offline.
+- PowerSync está aprovado para a camada de sincronização, com Supabase Auth/Postgres para autenticação e armazenamento remoto. PowerSync não decide como o Folha resolve versões concorrentes: o Folha preserva as versões e pede à pessoa que escolha qual manter, sem mesclagem automática. As responsabilidades técnicas estão em RNF-10.
 
 ## Questões em aberto (OQ)
 
 Os identificadores abaixo são canônicos. Outros documentos devem referenciar estas questões pelos mesmos IDs.
 
-- **OQ-01 — Saída e folha local de visitante:** a regra de avisar e não manter alterações pendentes para sincronização está confirmada. Falta definir se e como ela se aplica à folha persistente de visitante, que não está vinculada a uma conta.
 - **OQ-02 — Posição e zoom no mesmo dispositivo:** ao abrir um desenho salvo, o conteúdo é enquadrado na tela. Falta definir se a posição/zoom lembrados são restaurados em alguma outra etapa de retomada e em que momento.
-- **OQ-03 — Nova folha de visitante:** visitante não mantém várias folhas e precisa entrar em uma conta ou apagar a atual para começar outra. A confirmação e o aviso antes de apagar continuam pendentes.
-- **OQ-04 — Borracha em texto e formas:** falta decidir se esses elementos são removidos por inteiro ou podem ser apagados parcialmente.
 - **OQ-05 — Controles fixos por padrão:** a estrutura das barras e o botão fixo para reabri-las estão confirmados. Falta definir a composição exata dos demais controles fixos.
 - **OQ-06 — Valores visuais:** faltam a lista e a quantidade exata de fontes, as cores e a composição exatas da paleta, e os valores concretos de tamanhos, espessuras, suavização e intensidades. Os nomes e a ordem relativa das intensidades da borracha estão confirmados em RF-19.
-- **OQ-07 — Histórico de edição:** falta definir por quanto tempo desfazer/refazer é mantido e se sobrevive ao fechamento e reabertura da folha.
-- **OQ-08 — Critérios mensuráveis e suporte:** faltam a matriz de navegadores e versões, tamanhos mínimos de tela, metas de desempenho, limites de tamanho para desenhos, biblioteca, armazenamento e exportação, e metas de acessibilidade.
-- **OQ-09 — Dados e conta:** antes da publicação, faltam decisões sobre privacidade, visibilidade das folhas, retenção e exclusão de conta, recuperação de conta, tratamento de dados, segurança e backup remoto.
-- **OQ-10 — Criar folha autenticada online:** os documentos descrevem criação offline e biblioteca autenticada, mas não definem se e como uma pessoa autenticada cria uma folha nova enquanto está online.
-- **OQ-11 — Cópia local após salvar na conta:** RF-03 define que o conteúdo é salvo na conta e que permanece local se a pessoa cancelar a nomeação. Falta definir o destino da folha local após o salvamento bem-sucedido e o resultado do cancelamento da autenticação.
-- **OQ-12 — Tema entre dispositivos:** o tema escolhido vale para todas as folhas da conta, mas não está definido se a preferência é sincronizada entre dispositivos.
+- **OQ-08 — Critérios mensuráveis e suporte:** o alvo inicial de navegadores e a prioridade de desempenho em celulares modestos estão definidos, sem limite rígido de objetos ou traços. Faltam tamanhos mínimos de tela, metas mensuráveis de desempenho, limites de tamanho para desenhos, biblioteca, armazenamento e exportação, e metas de acessibilidade.
+- **OQ-09 — Dados e conta:** estão definidas a exclusão permanente de folhas, a exclusão explícita da conta e a restrição de backups técnicos ao período necessário à operação. Antes do lançamento, faltam decisões sobre privacidade, visibilidade das folhas, recuperação de conta, tratamento e segurança dos dados, além do prazo e da política de expurgo dos backups.
+- **OQ-11 — Salvamento de folha local na conta:** está definido que a folha local será adicionada à conta como uma nova folha, com nome, sem substituir ou mesclar folhas existentes. Falta definir o destino da cópia local após o salvamento bem-sucedido e o resultado de cancelar a autenticação.
 - **OQ-13 — Proporção dos cartões:** está confirmada a grade 3×2 da biblioteca móvel, mas a proporção exata dos cartões não foi definida.
 
 Resolva uma pendência antes de implementar o comportamento afetado. Não use este documento para inferir escolhas técnicas.

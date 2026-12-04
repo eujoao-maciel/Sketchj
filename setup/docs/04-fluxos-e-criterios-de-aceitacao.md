@@ -17,7 +17,7 @@ Os cenários abaixo verificam o comportamento do produto sem prescrever tecnolog
 
 **Dado** que a pessoa é visitante,  
 **quando** procura uma biblioteca ou tenta manter outra folha em paralelo,  
-**então** o produto explica que visitantes têm uma única folha e oferece entrar na conta ou apagar a folha atual. A confirmação e o aviso antes de apagar continuam pendentes (OQ-03 em `01-visao-do-produto.md`).
+**então** o produto explica que visitantes têm uma única folha e oferece entrar na conta ou começar outra. Para começar outra, pede confirmação e, se a pessoa confirmar, apaga a folha atual e abre uma folha em branco.
 
 ## FL-02 — Salvar a folha de visitante na conta
 
@@ -30,7 +30,7 @@ Os cenários abaixo verificam o comportamento do produto sem prescrever tecnolog
 
 **Dado** que a pessoa escolhe um dos provedores disponíveis,  
 **quando** a autenticação é concluída,  
-**então** o Folha continua o fluxo de salvamento e solicita um nome para a folha.
+**então** o Folha continua o fluxo de salvamento e solicita um nome para adicionar a folha local à conta como uma nova folha.
 
 **Dado** que a pessoa cancela a autenticação,  
 **então** o resultado sobre a folha local ainda não está definido (OQ-11 em `01-visao-do-produto.md`).
@@ -40,7 +40,7 @@ Os cenários abaixo verificam o comportamento do produto sem prescrever tecnolog
 **então** a folha ainda está disponível localmente e não foi apagada.
 
 **Dado** que a pessoa confirma um nome e o salvamento remoto termina,  
-**então** a folha aparece na biblioteca da conta sem substituir outras folhas.
+**então** a folha aparece na biblioteca da conta como uma nova folha e todas as folhas existentes permanecem disponíveis, sem substituição ou mesclagem.
 
 O destino da folha local depois do salvamento bem-sucedido ainda está em aberto (OQ-11 em `01-visao-do-produto.md`).
 
@@ -71,6 +71,17 @@ O destino da folha local depois do salvamento bem-sucedido ainda está em aberto
 
 **Quando** a pessoa solicita excluir uma folha,  
 **então** o Folha pede confirmação. Sem confirmação, mantém a folha. Com confirmação, exclui permanentemente a folha e sua cópia local no dispositivo atual.
+
+**Dado** que uma cópia antiga da folha ainda existe em outro dispositivo,\
+**quando** esse dispositivo sincroniza após a exclusão,\
+**então** a cópia antiga não recria a folha nem a devolve à biblioteca.
+
+**Quando** a pessoa solicita excluir a própria conta,\
+**então** o Folha exige confirmação explícita; após a confirmação, exclui a conta e todas as folhas associadas.
+
+**Dado** que um dispositivo ainda mantém cópias locais de folhas dessa conta,\
+**quando** ele volta a se conectar após a exclusão da conta,\
+**então** não pode enviar essas cópias de volta nem restaurar a conta ou suas folhas.
 
 ## FL-05 — Desenhar, escrever e editar
 
@@ -111,7 +122,7 @@ O destino da folha local depois do salvamento bem-sucedido ainda está em aberto
 **então** o interior da forma é preenchido. O balde não preenche regiões de traços livres que apenas quase se fecham.
 
 **Quando** a pessoa escolhe a borracha,  
-**então** pode apagar ao tocar e arrastar, ajustar a espessura e escolher Apagar tudo, Médio ou Fraco; Apagar tudo é o padrão. Por passagem, Apagar tudo remove mais conteúdo que Médio, e Fraco remove menos que Médio. O comportamento sobre texto e formas está em aberto (OQ-04); os valores concretos estão em aberto (OQ-06 em `01-visao-do-produto.md`).
+**então** pode apagar ao tocar e arrastar, ajustar a espessura e escolher Apagar tudo, Médio ou Fraco; Apagar tudo é o padrão. Ao arrastar, apaga apenas o trecho atravessado; ao clicar em um elemento, apaga o elemento inteiro, incluindo texto e formas. Por passagem, Apagar tudo remove mais conteúdo que Médio, e Fraco remove menos que Médio. Os valores concretos estão em aberto (OQ-06 em `01-visao-do-produto.md`).
 
 **Quando** a pessoa toca ou clica em um elemento com a seleção ativa,  
 **então** o elemento é selecionado; arrastá-lo o move. Arrastar sobre uma área vazia seleciona elementos dentro de um retângulo.
@@ -123,14 +134,14 @@ O destino da folha local depois do salvamento bem-sucedido ainda está em aberto
 **então** pode mover, duplicar e excluir o grupo, mas não redimensioná-lo. Cor e espessura só aparecem para o grupo quando a alteração se aplica a todos os elementos selecionados.
 
 **Quando** a pessoa usa desfazer/refazer,  
-**então** os controles de desfazer e refazer ficam sempre visíveis como setas para a esquerda e para a direita; no celular ficam no topo, compactos e legíveis, e no computador junto aos controles fixos na parte inferior. Desfazer/refazer cobre traços, textos, formas, movimento, redimensionamento e apagamento, mas não pan e zoom. No computador, Ctrl+Z desfaz e Ctrl+Shift+Z refaz. A duração e a persistência do histórico estão em aberto (OQ-07 em `01-visao-do-produto.md`).
+**então** os controles de desfazer e refazer ficam sempre visíveis como setas para a esquerda e para a direita; no celular ficam no topo, compactos e legíveis, e no computador junto aos controles fixos na parte inferior. Desfazer/refazer cobre traços, textos, formas, movimento, redimensionamento e apagamento, mas não pan e zoom. No computador, Ctrl+Z desfaz e Ctrl+Shift+Z refaz. O histórico fica disponível enquanto a folha está aberta e durante a sessão de edição; ao fechar e reabrir a folha, o conteúdo permanece salvo e o histórico começa vazio.
 
 ## FL-06 — Usar o Folha offline
 
 **Dado** que a pessoa fica offline,  
 **então** folhas da conta já disponíveis no dispositivo podem ser abertas e editadas, e uma folha nova pode ser criada. A barra Salvar fica visível para pessoas autenticadas e visitantes.
 
-Para visitantes, criar outra folha continua sujeito ao limite de uma folha de RF-02: se já houver uma folha local, é necessário entrar em uma conta ou apagá-la (OQ-03).
+Para visitantes, criar outra folha continua sujeito ao limite de uma folha de RF-02: se já houver uma folha local, é necessário entrar em uma conta ou confirmar que deseja apagá-la.
 
 **Quando** a pessoa toca/clica em Salvar offline,  
 **então** o progresso é guardado no dispositivo e o estado informa que aguarda conexão.
@@ -141,10 +152,12 @@ Para visitantes, criar outra folha continua sujeito ao limite de uma folha de RF
 **Dado** que a pessoa visitante volta a ficar online depois de salvar localmente,  
 **então** o Folha solicita login para vincular a folha à conta. Se ela não entrar, a folha continua local.
 
+**Dado** que uma pessoa autenticada cria uma folha enquanto está online ou offline,\
+**então** a folha começa localmente para permitir edição imediata, mostra o estado de salvamento e é enviada à conta em seguida ou quando a conexão retornar.
+
 **Quando** o estado local ainda aguarda conexão,  
 **então** a interface informa Aguardando conexão; quando o progresso foi guardado apenas no dispositivo, informa Salvo neste dispositivo; após a sincronização da conta, informa Sincronizado.
 
-A criação de uma folha nova por uma pessoa autenticada enquanto está online não está definida (OQ-10 em `01-visao-do-produto.md`).
 
 ## FL-07 — Resolver edições conflitantes
 
@@ -162,10 +175,10 @@ A criação de uma folha nova por uma pessoa autenticada enquanto está online n
 
 **Dado** que há alterações não sincronizadas,  
 **quando** a pessoa tenta sair,  
-**então** o Folha solicita confirmação e avisa que as alterações podem ser perdidas.
+**então** o Folha avisa que as alterações ainda não foram sincronizadas e oferece continuar na página ou sair mesmo assim.
 
 **Dado** que a pessoa confirma a saída,  
-**então** aquelas alterações não ficam disponíveis para sincronização posterior. A aplicação da regra à folha persistente de visitante está em aberto (OQ-01); o suporte ao aviso por navegador depende da matriz ainda não definida (OQ-08 em `01-visao-do-produto.md`).
+**então** aquelas alterações não serão enviadas depois. Para visitantes, a folha continua sujeita à persistência local de RF-01; a saída não cria sincronização com uma conta.
 
 ## FL-09 — Exportar uma imagem
 
@@ -187,20 +200,14 @@ Resolução, dimensões máximas e comportamento para desenhos muito grandes est
 
 **Dado** que a pessoa está autenticada,  
 **quando** escolhe tema claro ou escuro,  
-**então** a escolha vale para todas as folhas da conta. Se a preferência é sincronizada entre dispositivos está em aberto (OQ-12 em `01-visao-do-produto.md`).
+**então** a escolha vale para todas as folhas da conta e sincroniza entre dispositivos. Cada dispositivo mantém uma cópia local para aplicar a preferência escolhida mesmo offline.
 
 ## Pendências para fechar antes do fluxo afetado
 
-- OQ-01: aplicação da regra de saída à folha local persistente de visitante.
 - OQ-02: se e quando posição/zoom lembrados são restaurados, considerando o enquadramento confirmado ao abrir desenho salvo.
-- OQ-03: confirmação e aviso antes de apagar a folha local de visitante.
-- OQ-04: comportamento da borracha sobre textos e formas.
 - OQ-05: composição exata dos controles fixos por padrão; recolher/reabrir as barras pelo botão fixo está confirmado.
 - OQ-06: lista/quantidade de fontes, composição da paleta e valores concretos das opções visuais.
-- OQ-07: duração e persistência do histórico de desfazer/refazer.
-- OQ-08: navegadores, tamanhos mínimos, desempenho, limites de tamanho e acessibilidade.
-- OQ-09: privacidade, dados da conta, retenção, segurança e backup.
-- OQ-10: criação de folha por usuário autenticado online.
-- OQ-11: destino da folha local após salvamento na conta e cancelamento da autenticação.
-- OQ-12: sincronização do tema entre dispositivos.
+- OQ-08: tamanhos mínimos de tela, metas mensuráveis de desempenho, limites de tamanho e acessibilidade. O alvo inicial de navegadores e a prioridade por celulares modestos estão definidos.
+- OQ-09: privacidade, visibilidade das folhas, recuperação de conta, tratamento e segurança dos dados, e prazo e política de expurgo dos backups técnicos.
+- OQ-11: destino da cópia local após salvar na conta e resultado do cancelamento da autenticação.
 - OQ-13: proporção dos cartões da biblioteca móvel; grade 3×2 está confirmada e não se aplica ao canvas.
